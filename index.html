@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Launa 🌹</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at center, #260b16 0%, #10060b 65%, #050305 100%);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.container {
+    padding: 30px 20px;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffb4c7;
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px #ff174e;
+    animation: glow 3s infinite alternate;
+}
+
+.subtitle {
+    color: #d9a1b0;
+    margin-top: 15px;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.rose {
+    position: relative;
+    width: 220px;
+    height: 300px;
+    margin: 45px auto 35px;
+    animation: sway 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #b90036);
+}
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 175px;
+    background: linear-gradient(90deg, #16451e, #51a34b, #16451e);
+    bottom: 0;
+    left: 107px;
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+    width: 65px;
+    height: 30px;
+    background: linear-gradient(135deg, #3b9b45, #12451e);
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    bottom: 95px;
+    left: 48px;
+    transform: rotate(15deg);
+}
+
+.leaf.right {
+    bottom: 140px;
+    right: 42px;
+    transform: rotate(75deg) scaleX(-1);
+}
+
+.flower {
+    position: absolute;
+    width: 150px;
+    height: 145px;
+    left: 35px;
+    top: 0;
+    filter: drop-shadow(0 0 15px #ff164f);
+}
+
+.petal {
+    position: absolute;
+    background: linear-gradient(145deg, #ff5976, #b50030 65%, #590014);
+    border-radius: 80% 15% 65% 30%;
+    box-shadow: inset -8px -8px 15px #5d001d55;
+}
+
+.petal:nth-child(1) {
+    width: 85px;
+    height: 100px;
+    left: 33px;
+    top: 5px;
+    transform: rotate(-10deg);
+}
+
+.petal:nth-child(2) {
+    width: 85px;
+    height: 95px;
+    left: 0;
+    top: 30px;
+    transform: rotate(-55deg);
+}
+
+.petal:nth-child(3) {
+    width: 85px;
+    height: 95px;
+    right: 0;
+    top: 30px;
+    transform: rotate(55deg) scaleX(-1);
+}
+
+.petal:nth-child(4) {
+    width: 100px;
+    height: 75px;
+    left: 25px;
+    top: 65px;
+    transform: rotate(180deg);
+    background: linear-gradient(135deg, #e90040, #780019);
+}
+
+.petal:nth-child(5) {
+    width: 45px;
+    height: 65px;
+    left: 53px;
+    top: 43px;
+    transform: rotate(20deg);
+    background: linear-gradient(145deg, #ff8a9b, #d50035);
+}
+
+.center {
+    position: absolute;
+    width: 30px;
+    height: 38px;
+    background: linear-gradient(135deg, #ffb1a0, #a8002a);
+    border-radius: 80% 10% 70% 20%;
+    left: 60px;
+    top: 60px;
+    transform: rotate(-20deg);
+}
+
+.message {
+    color: #ffd0dd;
+    font-size: 19px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 20px auto;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border: 1px solid #ff668b;
+    background: #6f102b55;
+    color: #ffd0dd;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c21b4c;
+    box-shadow: 0 0 25px #ff285f;
+}
+
+.letter {
+    display: none;
+    max-width: 500px;
+    padding: 25px;
+    margin: 25px auto;
+    border: 1px solid #a83253;
+    border-radius: 15px;
+    background: #3a102155;
+    color: #f5c7d5;
+    line-height: 1.9;
+    animation: appear 1s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+footer {
+    margin-top: 30px;
+    color: #8d586a;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.falling {
+    position: fixed;
+    top: -30px;
+    color: #c92850;
+    opacity: 0.65;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff174e; }
+    to { text-shadow: 0 0 35px #ff174e, 0 0 60px #a00030; }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>For Launa</h1>
+    <p class="subtitle">A little something, just for you.</p>
+
+    <div class="rose">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <div class="flower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <h1 style="font-size:clamp(30px,6vw,46px)">
+        I Love You, Launa.
+    </h1>
+
+    <p class="message">
+        If I could give you one thing in this world,
+        it would be the ability to see yourself through my eyes.
+        Maybe then you'd understand just how special you are to me.
+    </p>
+
+    <button onclick="revealLetter()">
+        Open something special ❤️
+    </button>
+
+    <div class="letter" id="letter">
+        <h2 style="color:#ff9db9; margin-bottom:15px">
+            My Dearest Launa,
+        </h2>
+
+        I don't think words will ever fully explain
+        how much you mean to me.
+
+        <br><br>
+
+        Just like this rose, I hope this little reminder
+        makes you smile. You deserve all the love,
+        happiness, and beautiful things this world
+        has to offer.
+
+        <br><br>
+
+        No matter how many flowers bloom,
+        no matter how many stars light up the sky,
+        you'll always be my favorite.
+
+        <br><br>
+
+        I love you, Launa. More than words can say.
+
+        <br><br>
+
+        <span style="font-size:25px">🌹❤️</span>
+    </div>
+
+    <footer>
+        MADE WITH LOVE, JUST FOR YOU.
+    </footer>
+
+</div>
+
+<script>
+function revealLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "falling";
+    petal.textContent = Math.random() > 0.5 ? "🌹" : "♥";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 16) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 12000);
+}
+
+setInterval(createPetal, 500);
+</script>
+
+</body>
+</html>
